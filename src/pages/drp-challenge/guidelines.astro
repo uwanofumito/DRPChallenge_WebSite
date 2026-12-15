@@ -1,0 +1,89 @@
+---
+import DrpLayout from '../../layouts/DrpLayout.astro';
+---
+
+<DrpLayout title="Guidelines">
+	<p>How to take part in the DRP Challenge 2027</p>
+
+	<h2>Important Dates</h2>
+	<ul>
+		<li>Open Homepage and Start Registration: TBD</li>
+		<li>Submission Deadline of Contributions: TBD</li>
+		<li>Finalist Announcement: TBD</li>
+	</ul>
+
+	<h2>Participation</h2>
+	<ul>
+		<li>Register by clicking the <strong>Participate &amp; Leaderboard</strong> button at the top of the page.</li>
+		<li>You can enter individually or as a team.</li>
+		<li>If you enter as a team, all members must use the same team name.</li>
+		<li>There is no limit on the number of members per team.</li>
+	</ul>
+
+	<h2>Submission</h2>
+	<p>
+		Develop your method with the <a href="https://github.com/DrpChallenge/main">GitHub repository</a>, then
+		submit <strong>both</strong> items below, separately, on the Participate &amp; Leaderboard page:
+	</p>
+	<ul>
+		<li><strong>Source Code (ZIP):</strong> all the code used to generate your results.</li>
+		<li>
+			<strong>Report (PDF only, required for the certificate):</strong> a brief description of your method,
+			at least 2 pages, written in English. Please use the
+			<a href="https://github.com/DrpChallenge/main/tree/main/report_template">report template</a>.
+			Afterwards, we recommend posting it on <a href="https://arxiv.org">arXiv</a> or
+			<a href="https://zenodo.org">Zenodo</a>.
+		</li>
+	</ul>
+	<p>You may submit multiple times:</p>
+	<ul>
+		<li>
+			<strong>Code:</strong> your best score (lowest final cost) is used for the ranking. You can keep up to 3
+			ZIP files. To submit another one, delete an old one first; its score is kept.
+		</li>
+		<li><strong>Report:</strong> only the latest version is used. A new PDF replaces the old one.</li>
+	</ul>
+
+	<h2>Prizes</h2>
+	<ul>
+		<li>
+			<strong>Certificate:</strong> awarded to every participant whose program runs successfully and who has
+			submitted a report (PDF). Without the report, no certificate can be issued.
+		</li>
+		<li><strong>1st, 2nd and 3rd prizes:</strong> awarded to the top 3 teams.</li>
+		<li>
+			<strong>Finalists:</strong> three teams, selected by their scores and announced on this website. To be
+			selected as a finalist, your submission must also meet both criteria below, regardless of its score:
+			<ul>
+				<li><strong>Code Fairness:</strong> no plagiarism from other teams.</li>
+				<li>
+					<strong>Model Reproducibility:</strong> the results can be reproduced with the original DRP
+					environment code provided by us.
+				</li>
+			</ul>
+		</li>
+	</ul>
+
+	<h2>Rules</h2>
+	<ul>
+		<li><strong>Allowed:</strong> adding functions within the environment.</li>
+		<li>
+			<strong>Not allowed:</strong> changing the fundamental behavior of the agents or the environment, for
+			example modifying the definition of collisions or letting agents move beyond the nodes and edges.
+		</li>
+	</ul>
+
+	<h2>Cost</h2>
+	<ul>
+		<li>Your code is evaluated on 30 hidden problems.</li>
+		<li>The lower the final cost, the better.</li>
+		<li>
+			The cost is based on the number of steps the drones need to reach their goals, with a penalty for
+			collisions and unreached goals.
+		</li>
+		<li>
+			For the exact definition and examples, see
+			<a href="https://github.com/DrpChallenge/main#evaluation">Evaluation in the GitHub repository</a>.
+		</li>
+	</ul>
+</DrpLayout>
