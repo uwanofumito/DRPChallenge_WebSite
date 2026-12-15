@@ -1,28 +1,14 @@
 ---
-import DrpLayout from '../../layouts/DrpLayout.astro';
+// Old URL: forwards to the matching section of the one-page site.
+const to = '/drp-challenge/#organization';
 ---
 
-<DrpLayout title="Organization">
-	<h2>Board Members</h2>
-	<ul>
-		<li>Dr. <a href="https://www.dingshiyao.com/">Shiyao Ding</a> (Kyoto University)</li>
-		<li>Dr. <a href="https://soran.cc.okayama-u.ac.jp/html/24d9a3e377f2d39a74506e4da22f6611_en.html">Fumito Uwano</a> (Tokyo University of Agriculture and Technology)</li>
-		<li>Dr. <a href="https://hidekia.github.io/">Hideki Aoyama</a> (Panasonic Holdings Corporation)</li>
-		<li>Dr. <a href="https://lindh.github.io/">Donghui Lin</a> (Okayama University)</li>
-	</ul>
-
-	<h2>Executive Committee</h2>
-	<ul>
-		<li>Mr. Kento Kawata (Kyoto University)</li>
-		<li>Mr. <a href="https://atsushiyanaigsawa768.github.io/mysite/en/">Atsushi Yanagisawa</a> (Kyoto University)</li>
-	</ul>
-
-	<h2>Advisory Board</h2>
-	<ul>
-		<li>Prof. <a href="http://www.agent.soc.i.kyoto-u.ac.jp/~ito/">Takayuki Ito</a> (Kyoto University)</li>
-		<li>Prof. <a href="https://faculty.ozyegin.edu.tr/reyhanaydogan/">Reyhan Aydoğan</a> (Ozyegin University)</li>
-		<li>Prof. <a href="https://experts.griffith.edu.au/18511-abdul-sattar/publications">Abdul Sattar</a> (Griffith University)</li>
-		<li>Prof. <a href="https://researcher.nitech.ac.jp/html/100000046_en.html">Takahiro Uchiya</a> (Nagoya Institute of Technology)</li>
-		<li>Prof. <a href="https://scholar.google.com/citations?user=aVBO8L4AAAAJ&hl=en">Mi Jian</a> (Yangzhou University)</li>
-	</ul>
-</DrpLayout>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${to}`} />
+		<link rel="canonical" href={to} />
+		<title>Redirecting…</title>
+	</head>
+	<body><a href={to}>Continue to the DRP Challenge page</a></body>
+</html>

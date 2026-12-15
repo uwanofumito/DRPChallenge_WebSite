@@ -1,16 +1,14 @@
 ---
-import DrpLayout from '../../layouts/DrpLayout.astro';
+// Old URL: forwards to the matching section of the one-page site.
+const to = '/drp-challenge/#qa';
 ---
 
-<DrpLayout title="Q&A">
-	<p>
-		Please feel free to contact us at
-		<a href="mailto:drpchallenge@googlegroups.com">drpchallenge@googlegroups.com</a> if you have any
-		questions.
-	</p>
-	<p>
-		In addition, please refer to this
-		<a href="https://github.com/DrpChallenge/main/blob/main/assets/markdown/FAQ.md">Frequently Asked Questions</a>
-		page.
-	</p>
-</DrpLayout>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${to}`} />
+		<link rel="canonical" href={to} />
+		<title>Redirecting…</title>
+	</head>
+	<body><a href={to}>Continue to the DRP Challenge page</a></body>
+</html>

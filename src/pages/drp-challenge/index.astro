@@ -2,34 +2,184 @@
 import DrpLayout from '../../layouts/DrpLayout.astro';
 ---
 
-<DrpLayout title="DRP Challenge 2027" hero>
-	<h2>Welcome to the 4th DRP Challenge!</h2>
-	<div class="drp-two-col">
-		<img
-			src="/drp-challenge/course.png"
-			alt="DRP environment: delivery robots moving on a non-grid map with goals"
-			width="640"
-			height="356"
-		/>
-		<div>
-			<ul>
-				<li>
-					In the Delivery Robot Routing Problems (DRP) Challenge, participants develop algorithms to find
-					optimal, collision-free paths for multiple robots on <strong>Non-Grid</strong> maps.
-				</li>
-				<li>The aim is safe, efficient, and cost-effective delivery in simulated real-world scenarios.</li>
-				<li>
-					<strong><em>Past competitions</em></strong>
-					<ul class="drp-plain">
-						<li><a href="https://sites.google.com/view/drp-challenge2026">3rd DRP Challenge @ AAMAS2026</a></li>
-						<li><a href="https://sites.google.com/view/drp-challenge2025">2nd DRP Challenge @ AAMAS2025</a></li>
-						<li><a href="https://sites.google.com/view/drp-challenge2024">1st DRP Challenge @ AAMAS2024</a></li>
-					</ul>
-				</li>
-			</ul>
+<DrpLayout>
+	<section class="drp-hero" id="top">
+		<div class="drp-hero-inner">
+			<p class="drp-kicker">Delivery Robot Routing Problems</p>
+			<h1>DRP Challenge <span>2027</span></h1>
+			<p class="drp-lead">Welcome to the 4th DRP Challenge!</p>
+			<div class="drp-btns">
+				<a class="drp-btn primary" href="https://github.com/DrpChallenge/main">GitHub repository</a>
+				<a class="drp-btn ghost" href="#guidelines">Guidelines</a>
+				<a class="drp-btn ghost" href="mailto:drpchallenge@googlegroups.com">Contact us</a>
+			</div>
 		</div>
+	</section>
+
+	<div class="drp-glance">
+		<ul>
+			<li><b>Non-Grid</b><span>maps for multiple robots</span></li>
+			<li><b>30</b><span>hidden problems for evaluation</span></li>
+			<li><b>Top 3</b><span>teams awarded 1st, 2nd and 3rd prizes</span></li>
+			<li><b>3</b><span>teams selected as finalists</span></li>
+		</ul>
 	</div>
 
-	<h2>Last news</h2>
-	<p><strong>2026.11.17</strong> The website of the 4th DRP Challenge is open!</p>
+	<section class="drp-sec" id="overview">
+		<div class="drp-wrap">
+			<h2>Overview</h2>
+			<div class="drp-cols">
+				<img
+					src="/drp-challenge/course.png"
+					alt="DRP environment: delivery robots moving on a non-grid map with goals"
+					width="640"
+					height="356"
+				/>
+				<div>
+					<p>
+						In the Delivery Robot Routing Problems (DRP) Challenge, participants develop algorithms to find
+						optimal, collision-free paths for multiple robots on <strong>Non-Grid</strong> maps.
+					</p>
+					<p>The aim is safe, efficient, and cost-effective delivery in simulated real-world scenarios.</p>
+				</div>
+			</div>
+
+			<h3>Past competitions</h3>
+			<div class="drp-cards">
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2026"><span class="tag">3rd</span><span class="big">DRP Challenge @ AAMAS2026</span></a>
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2025"><span class="tag">2nd</span><span class="big">DRP Challenge @ AAMAS2025</span></a>
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2024"><span class="tag">1st</span><span class="big">DRP Challenge @ AAMAS2024</span></a>
+			</div>
+
+			<h3>Last news</h3>
+			<div class="drp-card drp-news"><time>2026.11.17</time> The website of the 4th DRP Challenge is open!</div>
+		</div>
+	</section>
+
+	<section class="drp-sec alt" id="dates">
+		<div class="drp-wrap">
+			<h2>Important Dates</h2>
+			<ol class="drp-timeline">
+				<li><div class="dot">1</div><b>Open Homepage and Start Registration</b><em>TBD</em></li>
+				<li><div class="dot">2</div><b>Submission Deadline of Contributions</b><em>TBD</em></li>
+				<li><div class="dot">3</div><b>Finalist Announcement</b><em>TBD</em></li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="drp-sec" id="guidelines">
+		<div class="drp-wrap">
+			<h2>Guidelines</h2>
+			<p>How to take part in the DRP Challenge 2027</p>
+
+			<h3>Participation</h3>
+			<div class="drp-cards">
+				<div class="drp-card"><span class="tag">Register</span><p>Register by clicking the <strong>Participate &amp; Leaderboard</strong> button at the top of the page.</p></div>
+				<div class="drp-card"><span class="tag">Individual or team</span><p>You can enter individually or as a team.</p></div>
+				<div class="drp-card"><span class="tag">Team name</span><p>If you enter as a team, all members must use the same team name.</p></div>
+				<div class="drp-card"><span class="tag">Team size</span><p>There is no limit on the number of members per team.</p></div>
+			</div>
+
+			<h3>Submission</h3>
+			<p>
+				Develop your method with the <a href="https://github.com/DrpChallenge/main">GitHub repository</a>, then
+				submit <strong>both</strong> items below, separately, on the Participate &amp; Leaderboard page:
+			</p>
+			<div class="drp-cards">
+				<div class="drp-card">
+					<span class="tag">1</span>
+					<h4>Source Code (ZIP)</h4>
+					<p>All the code used to generate your results.</p>
+					<p><strong>Code:</strong> your best score (lowest final cost) is used for the ranking. You can keep up to 3 ZIP files. To submit another one, delete an old one first; its score is kept.</p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">2</span>
+					<h4>Report (PDF only, required for the certificate)</h4>
+					<p>
+						A brief description of your method, at least 2 pages, written in English. Please use the
+						<a href="https://github.com/DrpChallenge/main/tree/main/report_template">report template</a>.
+						Afterwards, we recommend posting it on <a href="https://arxiv.org">arXiv</a> or
+						<a href="https://zenodo.org">Zenodo</a>.
+					</p>
+					<p><strong>Report:</strong> only the latest version is used. A new PDF replaces the old one.</p>
+				</div>
+			</div>
+			<p>You may submit multiple times.</p>
+		</div>
+	</section>
+
+	<section class="drp-sec alt" id="prizes">
+		<div class="drp-wrap">
+			<h2>Prizes</h2>
+			<div class="drp-cards">
+				<div class="drp-card"><span class="tag">Certificate</span><p>Awarded to every participant whose program runs successfully and who has <strong>submitted a report (PDF)</strong>. Without the report, no certificate can be issued.</p></div>
+				<div class="drp-card"><span class="tag">1st, 2nd and 3rd prizes</span><p>Awarded to the top 3 teams.</p></div>
+				<div class="drp-card"><span class="tag">Finalists</span><p>Three teams, selected by their scores and announced on this website.</p></div>
+			</div>
+			<h3>Finalist criteria</h3>
+			<p>To be selected as a finalist, your submission must also meet both criteria below, regardless of its score:</p>
+			<ul>
+				<li><strong>Code Fairness:</strong> no plagiarism from other teams.</li>
+				<li><strong>Model Reproducibility:</strong> the results can be reproduced with the original DRP environment code provided by us.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="drp-sec" id="rules">
+		<div class="drp-wrap">
+			<h2>Rules</h2>
+			<div class="drp-cards">
+				<div class="drp-card ok"><h4>Allowed</h4><p>Adding functions within the environment.</p></div>
+				<div class="drp-card ng"><h4>Not allowed</h4><p>Changing the fundamental behavior of the agents or the environment, for example modifying the definition of collisions or letting agents move beyond the nodes and edges.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="drp-sec alt" id="evaluation">
+		<div class="drp-wrap">
+			<h2>Evaluation (Cost)</h2>
+			<div class="drp-cards">
+				<div class="drp-card"><span class="tag">Problems</span><p>Your code is evaluated on 30 hidden problems.</p></div>
+				<div class="drp-card"><span class="tag">Score</span><p>The lower the final cost, the better.</p></div>
+				<div class="drp-card"><span class="tag">Definition</span><p>The cost is based on the number of steps the drones need to reach their goals, with a penalty for collisions and unreached goals.</p></div>
+			</div>
+			<p>For the exact definition and examples, see <a href="https://github.com/DrpChallenge/main#evaluation">Evaluation in the GitHub repository</a>.</p>
+		</div>
+	</section>
+
+	<section class="drp-sec" id="organization">
+		<div class="drp-wrap">
+			<h2>Organization</h2>
+			<h3>Board Members</h3>
+			<div class="drp-people">
+				<div class="drp-person"><i>SD</i><div><b>Dr. <a href="https://www.dingshiyao.com/">Shiyao Ding</a></b><span>Kyoto University</span></div></div>
+				<div class="drp-person"><i>FU</i><div><b>Dr. <a href="https://soran.cc.okayama-u.ac.jp/html/24d9a3e377f2d39a74506e4da22f6611_en.html">Fumito Uwano</a></b><span>Tokyo University of Agriculture and Technology</span></div></div>
+				<div class="drp-person"><i>HA</i><div><b>Dr. <a href="https://hidekia.github.io/">Hideki Aoyama</a></b><span>Panasonic Holdings Corporation</span></div></div>
+				<div class="drp-person"><i>DL</i><div><b>Dr. <a href="https://lindh.github.io/">Donghui Lin</a></b><span>Okayama University</span></div></div>
+			</div>
+			<h3>Executive Committee</h3>
+			<div class="drp-people">
+				<div class="drp-person"><i>KK</i><div><b>Mr. Kento Kawata</b><span>Kyoto University</span></div></div>
+				<div class="drp-person"><i>AY</i><div><b>Mr. <a href="https://atsushiyanaigsawa768.github.io/mysite/en/">Atsushi Yanagisawa</a></b><span>Kyoto University</span></div></div>
+			</div>
+			<h3>Advisory Board</h3>
+			<div class="drp-people">
+				<div class="drp-person"><i>TI</i><div><b>Prof. <a href="http://www.agent.soc.i.kyoto-u.ac.jp/~ito/">Takayuki Ito</a></b><span>Kyoto University</span></div></div>
+				<div class="drp-person"><i>RA</i><div><b>Prof. <a href="https://faculty.ozyegin.edu.tr/reyhanaydogan/">Reyhan Aydoğan</a></b><span>Ozyegin University</span></div></div>
+				<div class="drp-person"><i>AS</i><div><b>Prof. <a href="https://experts.griffith.edu.au/18511-abdul-sattar/publications">Abdul Sattar</a></b><span>Griffith University</span></div></div>
+				<div class="drp-person"><i>TU</i><div><b>Prof. <a href="https://researcher.nitech.ac.jp/html/100000046_en.html">Takahiro Uchiya</a></b><span>Nagoya Institute of Technology</span></div></div>
+				<div class="drp-person"><i>MJ</i><div><b>Prof. <a href="https://scholar.google.com/citations?user=aVBO8L4AAAAJ&hl=en">Mi Jian</a></b><span>Yangzhou University</span></div></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="drp-sec alt" id="qa">
+		<div class="drp-wrap">
+			<h2>Q&amp;A</h2>
+			<div class="drp-cards">
+				<div class="drp-card"><span class="tag">Contact</span><p>Please feel free to contact us at <a href="mailto:drpchallenge@googlegroups.com">drpchallenge@googlegroups.com</a> if you have any questions.</p></div>
+				<a class="drp-card" href="https://github.com/DrpChallenge/main/blob/main/assets/markdown/FAQ.md"><span class="tag">FAQ</span><p>In addition, please refer to this <strong>Frequently Asked Questions</strong> page.</p></a>
+			</div>
+		</div>
+	</section>
 </DrpLayout>
