@@ -18,14 +18,12 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 
 	<div class="drp-glance">
 		<ul>
-			<li><b>Non-Grid</b><span>maps for multiple robots</span></li>
-			<li><b>30</b><span>hidden problems for evaluation</span></li>
-			<li><b>Top 3</b><span>teams awarded 1st, 2nd and 3rd prizes</span></li>
-			<li><b>3</b><span>teams selected as finalists</span></li>
+			<li><a href="#overview"><b>Accepted at AAMAS<br />3 years in a row</b><span>2024 · 2025 · 2026</span></a></li>
+			<li><a href="#cite"><b>Paper published<br />at AAMAS 2026</b><span>Demonstration Track</span></a></li>
 		</ul>
 	</div>
 
-	<section class="drp-sec" id="overview">
+	<section class="drp-sec c-purple" id="overview">
 		<div class="drp-wrap">
 			<h2>Overview</h2>
 			<div class="drp-cols">
@@ -41,14 +39,40 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 						optimal, collision-free paths for multiple robots on <strong>Non-Grid</strong> maps.
 					</p>
 					<p>The aim is safe, efficient, and cost-effective delivery in simulated real-world scenarios.</p>
+					<p>
+						Each robot (a drone in the code) has its own start and goal on a road network. Your algorithm
+						decides, at every step, where every robot goes next. Robots must reach their goals as quickly as
+						possible, <strong>without colliding</strong>.
+					</p>
 				</div>
 			</div>
 
-			<h3>Past competitions</h3>
+			<h3>Past competitions and winners</h3>
 			<div class="drp-cards">
-				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2026"><span class="tag">3rd</span><span class="big">DRP Challenge @ AAMAS2026</span></a>
-				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2025"><span class="tag">2nd</span><span class="big">DRP Challenge @ AAMAS2025</span></a>
-				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2024"><span class="tag">1st</span><span class="big">DRP Challenge @ AAMAS2024</span></a>
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2026">
+					<span class="tag t-purple">3rd · AAMAS 2026</span>
+					<ul class="drp-win">
+						<li><b>1st</b> CUFE <i>(final cost 8368)</i></li>
+						<li><b>2nd</b> METIS <i>(final cost 8425)</i></li>
+						<li><b>3rd</b> GRENECHE Lucas <i>(final cost 8445)</i></li>
+					</ul>
+				</a>
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2025">
+					<span class="tag t-blue">2nd · AAMAS 2025</span>
+					<ul class="drp-win">
+						<li><b>Top 3</b> Atsushi Yanagisawa</li>
+						<li>NITECH-UCHIYALAB</li>
+						<li>Horinouchi Hayaki</li>
+					</ul>
+				</a>
+				<a class="drp-card" href="https://sites.google.com/view/drp-challenge2024">
+					<span class="tag t-teal">1st · AAMAS 2024</span>
+					<ul class="drp-win">
+						<li><b>Top 3</b> Masahiro Kaji</li>
+						<li>Katsuki Ohto</li>
+						<li>Keijiro Asama</li>
+					</ul>
+				</a>
 			</div>
 
 			<h3>Last news</h3>
@@ -56,7 +80,7 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 		</div>
 	</section>
 
-	<section class="drp-sec alt" id="dates">
+	<section class="drp-sec alt c-blue" id="dates">
 		<div class="drp-wrap">
 			<h2>Important Dates</h2>
 			<ol class="drp-timeline">
@@ -67,7 +91,102 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 		</div>
 	</section>
 
-	<section class="drp-sec" id="guidelines">
+	<section class="drp-sec c-purple" id="environment">
+		<div class="drp-wrap">
+			<h2>The Environment</h2>
+			<p>
+				A policy maps what each drone observes to a <strong>joint action</strong> at every step. You write that
+				mapping in <code>policy/policy.py</code>.
+			</p>
+			<div class="drp-cards">
+				<div class="drp-card">
+					<span class="tag">Observation</span>
+					<p>
+						For each drone: its <strong>current location</strong> and its <strong>goal position</strong>,
+						as vectors over the nodes of the map. A node is marked 1 if the drone is on it; a drone on an
+						edge is split between the two end nodes by distance. A field-of-view marks nodes occupied by
+						other drones with −1.
+					</p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">Action</span>
+					<p>
+						At each step a drone chooses <strong>a node to move to</strong>. If the chosen node is
+						adjacent, it moves one step toward it. If it is not adjacent, the drone waits where it is
+						(on a node or on an edge).
+					</p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">Episode</span>
+					<p>
+						An episode ends upon a <strong>conflict</strong>, after <strong>100 steps</strong>, or when all
+						drones have reached their goals. Every call of <code>step</code> counts as one step.
+					</p>
+				</div>
+			</div>
+			<p>
+				The goal is to minimize the <a href="#evaluation">cost</a> without any collision. DRP is a
+				gym-standard environment, so you can also develop with it like any other gym environment.
+			</p>
+
+			<h3>Evaluation maps</h3>
+			<div class="drp-cards drp-maps">
+				<figure class="drp-card">
+					<img src="/drp-challenge/img/map3_3.jpg" alt="map_3x3" loading="lazy" />
+					<figcaption><b>map_3x3</b><span>2 / 3 / 4 drones &middot; 3 / 4 / 3 problems</span></figcaption>
+				</figure>
+				<figure class="drp-card">
+					<img src="/drp-challenge/img/map_aoba01.jpg" alt="map_aoba01" loading="lazy" />
+					<figcaption><b>map_aoba01</b><span>4 / 6 / 8 drones &middot; 3 / 4 / 3 problems</span></figcaption>
+				</figure>
+				<figure class="drp-card">
+					<img src="/drp-challenge/img/map_shibuya.jpg" alt="map_shibuya" loading="lazy" />
+					<figcaption><b>map_shibuya</b><span>8 / 10 / 12 drones &middot; 3 / 4 / 3 problems</span></figcaption>
+				</figure>
+			</div>
+			<p class="drp-note">
+				Each map is evaluated with several numbers of drones and several start-goal pairs, 30 problems in total.
+			</p>
+		</div>
+	</section>
+
+	<section class="drp-sec alt c-teal" id="start">
+		<div class="drp-wrap">
+			<h2>Get Started</h2>
+			<ol class="drp-how">
+				<li>
+					<b>Install.</b> The environment runs on Python 3.11.4.
+<pre><code>conda create -n drpdev python=3.11.4
+conda activate drpdev
+git clone https://github.com/DrpChallenge/main.git
+pip3 install -e ./main
+pip3 install -r ./main/requirements.txt</code></pre>
+				</li>
+				<li>
+					<b>Run the viewer.</b> <code>python policy_tester.py</code> opens a GUI showing the road network
+					and the drones.
+				</li>
+				<li>
+					<b>Write your policy</b> in <code>policy/policy.py</code>, and load it in <code>policy_tester.py</code>
+					to test it. A reinforcement-learning <a href="https://github.com/DrpChallenge/main/tree/main/example">example code</a>
+					(using pfrl) is provided, as well as an
+					<a href="https://github.com/DrpChallenge/main/blob/main/example/ai_baseline_policy.py">AI baseline</a>.
+					The baseline appears on the leaderboard as AI_Baseline, and a random policy as Random_Baseline.
+				</li>
+				<li>
+					<b>Measure your cost.</b> <code>python calculate_cost.py --seed 123</code> evaluates your policy on
+					random start/goal positions and writes <code>your_team_name.json</code>, which contains your
+					<em>final cost</em>.
+				</li>
+			</ol>
+			<p>
+				New to DRP? Watch the <a href="https://youtu.be/GvozDxtEDTs">introduction video</a>, or read the
+				<a href="https://github.com/DrpChallenge/main#readme">README</a> on GitHub.
+			</p>
+		</div>
+	</section>
+
+<section class="drp-sec c-teal" id="guidelines">
 		<div class="drp-wrap">
 			<h2>Guidelines</h2>
 			<p>How to take part in the DRP Challenge 2027</p>
@@ -108,7 +227,7 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 		</div>
 	</section>
 
-	<section class="drp-sec alt" id="prizes">
+	<section class="drp-sec alt c-amber" id="prizes">
 		<div class="drp-wrap">
 			<h2>Prizes</h2>
 			<div class="drp-cards">
@@ -122,12 +241,8 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 				<li><strong>Code Fairness:</strong> no plagiarism from other teams.</li>
 				<li><strong>Model Reproducibility:</strong> the results can be reproduced with the original DRP environment code provided by us.</li>
 			</ul>
-		</div>
-	</section>
 
-	<section class="drp-sec" id="rules">
-		<div class="drp-wrap">
-			<h2>Rules</h2>
+			<h3 id="rules">Rules</h3>
 			<div class="drp-cards">
 				<div class="drp-card ok"><h4>Allowed</h4><p>Adding functions within the environment.</p></div>
 				<div class="drp-card ng"><h4>Not allowed</h4><p>Changing the fundamental behavior of the agents or the environment, for example modifying the definition of collisions or letting agents move beyond the nodes and edges.</p></div>
@@ -135,35 +250,65 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 		</div>
 	</section>
 
-	<section class="drp-sec alt" id="evaluation">
+	<section class="drp-sec c-pink" id="evaluation">
 		<div class="drp-wrap">
 			<h2>Evaluation (Cost)</h2>
+			<p>Your code is evaluated on <strong>30 hidden problems</strong>. The lower the final cost, the better.</p>
 			<div class="drp-cards">
-				<div class="drp-card"><span class="tag">Problems</span><p>Your code is evaluated on 30 hidden problems.</p></div>
-				<div class="drp-card"><span class="tag">Score</span><p>The lower the final cost, the better.</p></div>
-				<div class="drp-card"><span class="tag">Definition</span><p>The cost is based on the number of steps the drones need to reach their goals, with a penalty for collisions and unreached goals.</p></div>
+				<div class="drp-card">
+					<span class="tag">Per drone</span>
+					<p>
+						The number of steps until the drone reaches its goal. If a collision happens, or the drone does
+						not reach its goal, the cost is <strong>100</strong>.
+					</p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">Per problem</span>
+					<p>The sum of the costs of all drones, averaged over 10 iterations.</p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">Final cost</span>
+					<p>The sum of the costs of the 30 problems. Minimize it.</p>
+				</div>
 			</div>
-			<p>For the exact definition and examples, see <a href="https://github.com/DrpChallenge/main#evaluation">Evaluation in the GitHub repository</a>.</p>
+			<h3>Three scoring examples</h3>
+			<div class="drp-cards drp-maps">
+				<figure class="drp-card"><img src="/drp-challenge/img/score_1.jpg" alt="Scoring example, pattern 1" loading="lazy" /><figcaption><span>Pattern 1</span></figcaption></figure>
+				<figure class="drp-card"><img src="/drp-challenge/img/score_2.jpg" alt="Scoring example, pattern 2" loading="lazy" /><figcaption><span>Pattern 2</span></figcaption></figure>
+				<figure class="drp-card"><img src="/drp-challenge/img/score_3.jpg" alt="Scoring example, pattern 3" loading="lazy" /><figcaption><span>Pattern 3</span></figcaption></figure>
+			</div>
+			<h3>Hidden problems</h3>
+			<p>
+				The start and goal nodes of the official 30 problems are <strong>not public</strong>. They are fixed by
+				the organizers, kept hidden during the competition, and released after the winners are announced so that
+				the results can be reproduced. The 30 problems in <code>problem/problems.py</code> are examples with the
+				same structure, for local testing. Your policy has to work for arbitrary start/goal positions on the
+				three maps; hard-coding routes for the examples will not help.
+			</p>
+			<p>
+				For the exact definition and examples, see
+				<a href="https://github.com/DrpChallenge/main#evaluation">Evaluation in the GitHub repository</a>.
+			</p>
 		</div>
 	</section>
 
-	<section class="drp-sec" id="organization">
+<section class="drp-sec alt c-green" id="organization">
 		<div class="drp-wrap">
 			<h2>Organization</h2>
 			<h3>Board Members</h3>
-			<div class="drp-people">
+			<div class="drp-people g-purple">
 				<div class="drp-person"><i>SD</i><div><b>Dr. <a href="https://www.dingshiyao.com/">Shiyao Ding</a></b><span>Kyoto University</span></div></div>
 				<div class="drp-person"><i>FU</i><div><b>Dr. <a href="https://soran.cc.okayama-u.ac.jp/html/24d9a3e377f2d39a74506e4da22f6611_en.html">Fumito Uwano</a></b><span>Tokyo University of Agriculture and Technology</span></div></div>
 				<div class="drp-person"><i>HA</i><div><b>Dr. <a href="https://hidekia.github.io/">Hideki Aoyama</a></b><span>Panasonic Holdings Corporation</span></div></div>
 				<div class="drp-person"><i>DL</i><div><b>Dr. <a href="https://lindh.github.io/">Donghui Lin</a></b><span>Okayama University</span></div></div>
 			</div>
 			<h3>Executive Committee</h3>
-			<div class="drp-people">
+			<div class="drp-people g-teal">
 				<div class="drp-person"><i>KK</i><div><b>Mr. Kento Kawata</b><span>Kyoto University</span></div></div>
 				<div class="drp-person"><i>AY</i><div><b>Mr. <a href="https://atsushiyanaigsawa768.github.io/mysite/en/">Atsushi Yanagisawa</a></b><span>Kyoto University</span></div></div>
 			</div>
 			<h3>Advisory Board</h3>
-			<div class="drp-people">
+			<div class="drp-people g-amber">
 				<div class="drp-person"><i>TI</i><div><b>Prof. <a href="http://www.agent.soc.i.kyoto-u.ac.jp/~ito/">Takayuki Ito</a></b><span>Kyoto University</span></div></div>
 				<div class="drp-person"><i>RA</i><div><b>Prof. <a href="https://faculty.ozyegin.edu.tr/reyhanaydogan/">Reyhan Aydoğan</a></b><span>Ozyegin University</span></div></div>
 				<div class="drp-person"><i>AS</i><div><b>Prof. <a href="https://experts.griffith.edu.au/18511-abdul-sattar/publications">Abdul Sattar</a></b><span>Griffith University</span></div></div>
@@ -173,7 +318,55 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 		</div>
 	</section>
 
-	<section class="drp-sec alt" id="qa">
+	<section class="drp-sec c-blue" id="faq">
+		<div class="drp-wrap">
+			<h2>FAQ</h2>
+			<div class="drp-faq">
+				<details>
+					<summary>Can I use a Python version other than 3.11.4?</summary>
+					<p>If the environment runs, it should be fine; you are not limited to 3.11.4. It should work with 3.8 or higher, though this is not guaranteed. If you change the Python version, you will need to prepare matching module versions.</p>
+				</details>
+				<details>
+					<summary>Can a drone wait while it is on an edge?</summary>
+					<p>Yes.</p>
+				</details>
+				<details>
+					<summary>What exactly is an action: "move" or "wait"?</summary>
+					<p>An action is to choose one of the nodes to move to, not just "move" or "wait". If the chosen node is adjacent, the drone moves one step toward it. If it is not adjacent, the drone waits at its current position (a node or an edge).</p>
+				</details>
+				<details>
+					<summary>Why does a drone sometimes wait even in an optimal route?</summary>
+					<p>Waiting steps shown in the scoring examples only illustrate what is possible; from an optimal viewpoint they are not necessarily needed.</p>
+				</details>
+				<details>
+					<summary>A drone travels a distance of 17 in 4 steps, but a step can cover 5 units (4 × 5 = 20). How should I read this?</summary>
+					<p>After 3 steps the drone is still 2 distance units short of the node. On the 4th step it moves those 2 units and arrives, although it could have moved 5. It cannot use the remaining units to continue to another node within the same step.</p>
+				</details>
+			</div>
+			<p>More questions? See the <a href="https://github.com/DrpChallenge/main/blob/main/assets/markdown/FAQ.md">full FAQ on GitHub</a>.</p>
+		</div>
+	</section>
+
+	<section class="drp-sec alt c-purple" id="cite">
+		<div class="drp-wrap">
+			<h2>Papers and How to Cite</h2>
+			<p>If you use this environment in a paper, thesis or competition report, please cite the following.</p>
+			<div class="drp-cards">
+				<div class="drp-card">
+					<span class="tag">Competition</span>
+					<p>Ding, Uwano, Aoyama, Lin. <b>Drone Routing Problems Challenge.</b> AAMAS 2026, Demonstration Track. IFAAMAS, pp. 4080&ndash;4082, 2026.</p>
+					<p><a href="https://doi.org/10.65109/HXAJ9978">doi:10.65109/HXAJ9978</a></p>
+				</div>
+				<div class="drp-card">
+					<span class="tag">Environment</span>
+					<p>Ding, Aoyama, Lin. <b>MARL4DRP: Benchmarking Cooperative Multi-agent Reinforcement Learning Algorithms for Drone Routing Problems.</b> PRICAI 2023, LNCS 14327, pp. 459&ndash;465.</p>
+					<p><a href="https://doi.org/10.1007/978-981-99-7025-4_40">doi:10.1007/978-981-99-7025-4_40</a></p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="drp-sec c-teal" id="qa">
 		<div class="drp-wrap">
 			<h2>Q&amp;A</h2>
 			<div class="drp-cards">
@@ -182,4 +375,5 @@ import DrpLayout from '../../layouts/DrpLayout.astro';
 			</div>
 		</div>
 	</section>
+
 </DrpLayout>
