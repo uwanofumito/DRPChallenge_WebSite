@@ -1,8 +1,6 @@
 ---
 // Stand-alone one-page layout for the DRP Challenge under /drp-challenge/.
 // English only. Sticky top bar with in-page anchors; light theme.
-import BaseHead from '../components/BaseHead.astro';
-
 const { title = 'DRP Challenge' } = Astro.props;
 const base = '/drp-challenge/';
 const nav = [
@@ -20,7 +18,12 @@ const nav = [
 
 <html lang="en">
 	<head>
-		<BaseHead title={title === 'DRP Challenge' ? title : `${title} | DRP Challenge`} description="DRP Challenge: Delivery Robot Routing Problems Challenge" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>{title === 'DRP Challenge' ? title : `${title} | DRP Challenge`}</title>
+		<meta name="description" content="DRP Challenge: Delivery Robot Routing Problems Challenge" />
+		<link rel="icon" type="image/jpeg" href="/drp-challenge/logo.jpg" />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 	</head>
 	<body class="drp">
 		<header class="drp-bar">
