@@ -3,6 +3,8 @@
 // English only. Sticky top bar with in-page anchors; light theme.
 const { title = 'DRP Challenge' } = Astro.props;
 const base = '/drp-challenge/';
+// Registration, submission and leaderboard page (hosted on Firebase).
+const participateUrl = 'https://drp-competition.web.app/participant.html';
 const nav = [
 	['overview', 'Overview'],
 	['dates', 'Dates'],
@@ -35,6 +37,7 @@ const nav = [
 				<nav aria-label="Sections">
 					{nav.map(([id, label]) => <a href={`${base}#${id}`} data-id={id}>{label}</a>)}
 				</nav>
+				<a class="drp-participate" href={participateUrl}>Participate &amp; Leaderboard</a>
 			</div>
 		</header>
 		<slot />
@@ -126,6 +129,19 @@ const nav = [
 	}
 	.drp-bar nav a:hover { background: var(--tint); color: var(--accent); }
 	.drp-bar nav a.active { background: var(--accent); color: #fff; }
+	.drp-participate {
+		flex: none;
+		margin-left: 0.6rem;
+		padding: 0.45rem 0.9rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: #fff !important;
+		font-weight: 700;
+		font-size: 0.9rem;
+		white-space: nowrap;
+		text-decoration: none;
+	}
+	.drp-participate:hover { background: #4a3190; }
 
 	/* hero */
 	.drp-hero {
